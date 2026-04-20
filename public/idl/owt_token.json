@@ -1,0 +1,1026 @@
+{
+  "address": "FTje6q82d6iH46z7Uc2WQWRHPWhVBjizmjG2TQ5Av24r",
+  "metadata": {
+    "name": "owt_token",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "burn_tokens",
+      "discriminator": [
+        76,
+        15,
+        51,
+        254,
+        229,
+        215,
+        121,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "supply_cap",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  117,
+                  112,
+                  112,
+                  108,
+                  121,
+                  95,
+                  99,
+                  97,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "source_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "configure_vesting",
+      "docs": [
+        "Wire OWT minting to the vesting vault after `owt_vesting::initialize` exists on-chain."
+      ],
+      "discriminator": [
+        66,
+        125,
+        174,
+        89,
+        117,
+        231,
+        214,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "squads_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        }
+      ],
+      "args": [
+        {
+          "name": "vesting_program",
+          "type": "pubkey"
+        },
+        {
+          "name": "vesting_vault",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "init_usage_rights_mint",
+      "discriminator": [
+        207,
+        185,
+        86,
+        29,
+        67,
+        232,
+        83,
+        112
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "caller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "usage_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  97,
+                  103,
+                  101,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "config.mint",
+                "account": "OwtMintConfig"
+              },
+              {
+                "kind": "arg",
+                "path": "asset_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "sc5_authority"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "asset_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "supply_cap",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  117,
+                  112,
+                  112,
+                  108,
+                  121,
+                  95,
+                  99,
+                  97,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "squads_multisig_pda",
+          "type": "pubkey"
+        },
+        {
+          "name": "sc2_program_id",
+          "type": "pubkey"
+        },
+        {
+          "name": "sc4_program_id",
+          "type": "pubkey"
+        },
+        {
+          "name": "sc5_program_id",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "mint_tokens",
+      "discriminator": [
+        59,
+        132,
+        24,
+        246,
+        122,
+        39,
+        8,
+        243
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "supply_cap",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  117,
+                  112,
+                  112,
+                  108,
+                  121,
+                  95,
+                  99,
+                  97,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination_ata",
+          "writable": true
+        },
+        {
+          "name": "vesting_state",
+          "writable": true
+        },
+        {
+          "name": "allocation",
+          "writable": true
+        },
+        {
+          "name": "vesting_program"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "name": "transfer_mint_authority",
+      "docs": [
+        "Records that SC2 is allowed to call `mint_tokens` alongside Squads.",
+        "",
+        "This does **not** invoke SPL `SetAuthority` on the Token-2022 mint: the active mint",
+        "authority remains the `owt_mint_authority` PDA controlled by this program. SC2 is a",
+        "**gated caller** (`Pubkey` equality on `mint_tokens`), not the on-chain SPL mint authority."
+      ],
+      "discriminator": [
+        87,
+        237,
+        187,
+        84,
+        168,
+        175,
+        241,
+        75
+      ],
+      "accounts": [
+        {
+          "name": "squads_authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "OwtMintConfig",
+      "discriminator": [
+        103,
+        228,
+        252,
+        102,
+        183,
+        67,
+        129,
+        139
+      ]
+    },
+    {
+      "name": "SupplyCapAccount",
+      "discriminator": [
+        215,
+        121,
+        114,
+        185,
+        241,
+        213,
+        142,
+        132
+      ]
+    },
+    {
+      "name": "VestingState",
+      "discriminator": [
+        225,
+        34,
+        190,
+        79,
+        98,
+        226,
+        144,
+        101
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "MintAuthorityTransferred",
+      "discriminator": [
+        23,
+        136,
+        155,
+        223,
+        27,
+        166,
+        51,
+        85
+      ]
+    },
+    {
+      "name": "TokenInitialized",
+      "discriminator": [
+        77,
+        70,
+        233,
+        124,
+        236,
+        92,
+        204,
+        0
+      ]
+    },
+    {
+      "name": "TokensBurned",
+      "discriminator": [
+        230,
+        255,
+        34,
+        113,
+        226,
+        53,
+        227,
+        9
+      ]
+    },
+    {
+      "name": "TokensMinted",
+      "discriminator": [
+        207,
+        212,
+        128,
+        194,
+        175,
+        54,
+        64,
+        24
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "AlreadyInitialized",
+      "msg": "The token configuration has already been initialized."
+    },
+    {
+      "code": 6001,
+      "name": "UnauthorizedMinter",
+      "msg": "The caller is not authorized to mint tokens."
+    },
+    {
+      "code": 6002,
+      "name": "UnauthorizedBurner",
+      "msg": "The caller is not authorized to burn tokens."
+    },
+    {
+      "code": 6003,
+      "name": "SupplyCapExceeded",
+      "msg": "The requested mint would exceed the fixed supply cap."
+    },
+    {
+      "code": 6004,
+      "name": "InvalidAmount",
+      "msg": "The provided amount or epoch is invalid for this token."
+    },
+    {
+      "code": 6005,
+      "name": "AuthorityAlreadySet",
+      "msg": "The mint authority has already been transferred to SC2."
+    },
+    {
+      "code": 6006,
+      "name": "UnauthorizedCaller",
+      "msg": "The caller is not authorized to invoke this instruction."
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientSupply",
+      "msg": "The requested burn exceeds the currently minted supply."
+    },
+    {
+      "code": 6008,
+      "name": "InvalidTokenProgram",
+      "msg": "Invalid Token-2022 program account provided."
+    },
+    {
+      "code": 6009,
+      "name": "InvalidSystemProgram",
+      "msg": "Invalid system program account provided."
+    },
+    {
+      "code": 6010,
+      "name": "VestingNotConfigured",
+      "msg": "Vesting vault/program must be configured before minting."
+    },
+    {
+      "code": 6011,
+      "name": "MustMintToVestingVault",
+      "msg": "OWT mints must go to the configured vesting vault."
+    },
+    {
+      "code": 6012,
+      "name": "EpochsExhausted",
+      "msg": "All halving epochs are exhausted."
+    }
+  ],
+  "types": [
+    {
+      "name": "MintAuthorityTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OwtMintConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "squads_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "sc2_program_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "sc4_program_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "sc5_program_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "cumulative_minted",
+            "type": "u128"
+          },
+          {
+            "name": "is_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "sc2_authority_set",
+            "type": "bool"
+          },
+          {
+            "name": "mint_authority_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vesting_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vesting_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "vesting_configured",
+            "type": "bool"
+          },
+          {
+            "name": "current_epoch",
+            "type": "u8"
+          },
+          {
+            "name": "minted_this_epoch",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SupplyCapAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "max_supply",
+            "type": "u128"
+          },
+          {
+            "name": "current_minted",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokenInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_supply",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokensBurned",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u128"
+          },
+          {
+            "name": "source",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_total",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TokensMinted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount",
+            "type": "u128"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_total",
+            "type": "u128"
+          },
+          {
+            "name": "epoch",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owt_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "owt_token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "team_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "global_epoch",
+            "type": "u8"
+          },
+          {
+            "name": "allocation_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

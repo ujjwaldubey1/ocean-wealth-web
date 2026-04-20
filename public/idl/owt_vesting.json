@@ -1,0 +1,666 @@
+{
+  "address": "DniVHbY5b311JJRUBNsXX7kWsrq1D2aMaP7m6LC7RAND",
+  "metadata": {
+    "name": "owt_vesting",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "OceanWealth OWT vesting (15/85 split, 1/21 unlock per global epoch)"
+  },
+  "instructions": [
+    {
+      "name": "claim_owners",
+      "discriminator": [
+        178,
+        156,
+        204,
+        233,
+        183,
+        196,
+        50,
+        249
+      ],
+      "accounts": [
+        {
+          "name": "vesting_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  115,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owt_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "allocation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  108,
+                  108,
+                  111,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vesting_state"
+              },
+              {
+                "kind": "account",
+                "path": "allocation.id",
+                "account": "Allocation"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "owner_treasury_ata",
+          "writable": true
+        },
+        {
+          "name": "owt_mint"
+        },
+        {
+          "name": "owner_authority",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_team",
+      "discriminator": [
+        96,
+        62,
+        133,
+        78,
+        166,
+        22,
+        10,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "vesting_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  115,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owt_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "allocation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  108,
+                  108,
+                  111,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vesting_state"
+              },
+              {
+                "kind": "account",
+                "path": "allocation.id",
+                "account": "Allocation"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "team_treasury_ata",
+          "writable": true
+        },
+        {
+          "name": "owt_mint"
+        },
+        {
+          "name": "team_owner",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "vesting_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  115,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owt_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owt_mint",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vesting_state"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "owt_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "owt_token_program",
+          "type": "pubkey"
+        },
+        {
+          "name": "team_treasury",
+          "type": "pubkey"
+        },
+        {
+          "name": "owner_treasury",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "register_mint_allocation",
+      "docs": [
+        "Called via CPI from `owt_token::mint_tokens` (signer: owt_mint_authority PDA)."
+      ],
+      "discriminator": [
+        108,
+        216,
+        253,
+        133,
+        205,
+        110,
+        28,
+        235
+      ],
+      "accounts": [
+        {
+          "name": "owt_mint"
+        },
+        {
+          "name": "vesting_state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  115,
+                  116,
+                  105,
+                  110,
+                  103,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owt_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "allocation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  108,
+                  108,
+                  111,
+                  99
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vesting_state"
+              },
+              {
+                "kind": "account",
+                "path": "vesting_state.allocation_nonce",
+                "account": "VestingState"
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint_authority",
+          "docs": [
+            "enforced by `seeds` / `seeds::program` (CPI from `owt_token` with PDA seeds)."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  111,
+                  119,
+                  116,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u128"
+        },
+        {
+          "name": "mint_epoch",
+          "type": "u8"
+        },
+        {
+          "name": "new_global_epoch",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Allocation",
+      "discriminator": [
+        147,
+        154,
+        3,
+        177,
+        155,
+        25,
+        131,
+        176
+      ]
+    },
+    {
+      "name": "VestingState",
+      "discriminator": [
+        225,
+        34,
+        190,
+        79,
+        98,
+        226,
+        144,
+        101
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AllocationRegistered",
+      "discriminator": [
+        255,
+        47,
+        20,
+        22,
+        146,
+        167,
+        245,
+        3
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidTokenProgram",
+      "msg": "Invalid token program."
+    },
+    {
+      "code": 6001,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidEpoch",
+      "msg": "Invalid epoch."
+    },
+    {
+      "code": 6003,
+      "name": "MathOverflow",
+      "msg": "Math overflow."
+    },
+    {
+      "code": 6004,
+      "name": "MintMismatch",
+      "msg": "OWT mint does not match vesting state."
+    },
+    {
+      "code": 6005,
+      "name": "UnauthorizedClaimant",
+      "msg": "Unauthorized claimant."
+    },
+    {
+      "code": 6006,
+      "name": "BadTreasuryAta",
+      "msg": "Treasury ATA mint/owner mismatch."
+    },
+    {
+      "code": 6007,
+      "name": "NothingToClaim",
+      "msg": "Nothing claimable yet."
+    },
+    {
+      "code": 6008,
+      "name": "AmountTooLarge",
+      "msg": "Amount does not fit u64 for SPL transfer."
+    }
+  ],
+  "types": [
+    {
+      "name": "Allocation",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "mint_epoch",
+            "type": "u8"
+          },
+          {
+            "name": "team_total",
+            "type": "u128"
+          },
+          {
+            "name": "owner_total",
+            "type": "u128"
+          },
+          {
+            "name": "team_claimed",
+            "type": "u128"
+          },
+          {
+            "name": "owner_claimed",
+            "type": "u128"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AllocationRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u128"
+          },
+          {
+            "name": "mint_epoch",
+            "type": "u8"
+          },
+          {
+            "name": "team_total",
+            "type": "u128"
+          },
+          {
+            "name": "owner_total",
+            "type": "u128"
+          },
+          {
+            "name": "global_epoch",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owt_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "owt_token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "team_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "global_epoch",
+            "type": "u8"
+          },
+          {
+            "name": "allocation_nonce",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
